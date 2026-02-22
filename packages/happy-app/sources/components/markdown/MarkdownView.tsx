@@ -14,6 +14,7 @@ import { useRouter } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { MermaidRenderer } from './MermaidRenderer';
 import { t } from '@/text';
+import * as linkify from 'linkifyjs';
 
 // Option type for callback
 export type Option = {
@@ -218,24 +219,29 @@ function RenderOptionsBlock(props: {
 }
 
 function splitByUrls(text: string): Array<{ text: string; url: string | null }> {
-    const parts: Array<{ text: string; url: string | null }> = [];
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    let lastIndex = 0;
-    let match: RegExpExecArray | null;
-    while ((match = urlRegex.exec(text)) !== null) {
-        const rawUrl = match[1].replace(/[.,;:!?'")\]>]+$/, '');
-        const matchStart = match.index;
-        const matchEnd = matchStart + rawUrl.length;
-        if (matchStart > lastIndex) {
-            parts.push({ text: text.slice(lastIndex, matchStart), url: null });
-        }
-        parts.push({ text: rawUrl, url: rawUrl });
-        lastIndex = matchEnd;
-        urlRegex.lastIndex = matchEnd;
+    const links = linkify.find(text);
+    if (links.length === 0) {
+        return [{ text, url: null }];
     }
+
+    const parts: Array<{ text: string; url: string | null }> = [];
+    let lastIndex = 0;
+
+    for (const link of links) {
+        const start = link.start ?? 0;
+        const end = link.end ?? link.value.length;
+
+        if (start > lastIndex) {
+            parts.push({ text: text.slice(lastIndex, start), url: null });
+        }
+        parts.push({ text: link.value, url: link.href });
+        lastIndex = end;
+    }
+
     if (lastIndex < text.length) {
         parts.push({ text: text.slice(lastIndex), url: null });
     }
+
     return parts;
 }
 
