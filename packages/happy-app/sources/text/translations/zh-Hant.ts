@@ -204,6 +204,8 @@ export const zhHant: TranslationStructure = {
         commandPaletteDisabled: '快速命令存取已停用',
         markdownCopyV2: 'Markdown 複製 v2',
         markdownCopyV2Subtitle: '長按開啟複製強制回應視窗',
+        urlLinkify: 'URL 連結化',
+        urlLinkifySubtitle: '使訊息中的 URL 可點擊',
         hideInactiveSessions: '隱藏非活躍工作階段',
         hideInactiveSessionsSubtitle: '僅在清單中顯示活躍的聊天',
         enhancedSessionWizard: '增強工作階段精靈',

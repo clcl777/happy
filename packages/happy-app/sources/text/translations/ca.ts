@@ -203,6 +203,8 @@ export const ca: TranslationStructure = {
         commandPaletteDisabled: 'Accés ràpid a comandes desactivat',
         markdownCopyV2: 'Markdown Copy v2',
         markdownCopyV2Subtitle: 'Pulsació llarga obre modal de còpia',
+        urlLinkify: 'Vincular URLs',
+        urlLinkifySubtitle: 'Fa que les URLs als missatges siguin premibles',
         hideInactiveSessions: 'Amaga les sessions inactives',
         hideInactiveSessionsSubtitle: 'Mostra només els xats actius a la llista',
         enhancedSessionWizard: 'Assistent de sessió millorat',

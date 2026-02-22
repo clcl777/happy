@@ -12,6 +12,7 @@ export default function FeaturesSettingsScreen() {
     const [agentInputEnterToSend, setAgentInputEnterToSend] = useSettingMutable('agentInputEnterToSend');
     const [commandPaletteEnabled, setCommandPaletteEnabled] = useLocalSettingMutable('commandPaletteEnabled');
     const [markdownCopyV2, setMarkdownCopyV2] = useLocalSettingMutable('markdownCopyV2');
+    const [urlLinkify, setUrlLinkify] = useLocalSettingMutable('urlLinkify');
     const [hideInactiveSessions, setHideInactiveSessions] = useSettingMutable('hideInactiveSessions');
     const [useEnhancedSessionWizard, setUseEnhancedSessionWizard] = useSettingMutable('useEnhancedSessionWizard');
 
@@ -42,6 +43,18 @@ export default function FeaturesSettingsScreen() {
                         <Switch
                             value={markdownCopyV2}
                             onValueChange={setMarkdownCopyV2}
+                        />
+                    }
+                    showChevron={false}
+                />
+                <Item
+                    title={t('settingsFeatures.urlLinkify')}
+                    subtitle={t('settingsFeatures.urlLinkifySubtitle')}
+                    icon={<Ionicons name="link-outline" size={29} color="#007AFF" />}
+                    rightElement={
+                        <Switch
+                            value={urlLinkify}
+                            onValueChange={setUrlLinkify}
                         />
                     }
                     showChevron={false}

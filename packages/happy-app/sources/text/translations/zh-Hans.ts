@@ -205,6 +205,8 @@ export const zhHans: TranslationStructure = {
         commandPaletteDisabled: '快速命令访问已禁用',
         markdownCopyV2: 'Markdown 复制 v2',
         markdownCopyV2Subtitle: '长按打开复制模态框',
+        urlLinkify: 'URL 链接化',
+        urlLinkifySubtitle: '使消息中的 URL 可点击',
         hideInactiveSessions: '隐藏非活跃会话',
         hideInactiveSessionsSubtitle: '仅在列表中显示活跃的聊天',
         enhancedSessionWizard: '增强会话向导',

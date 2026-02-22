@@ -203,6 +203,8 @@ export const es: TranslationStructure = {
         commandPaletteDisabled: 'Acceso rápido a comandos deshabilitado',
         markdownCopyV2: 'Markdown Copy v2',
         markdownCopyV2Subtitle: 'Pulsación larga abre modal de copiado',
+        urlLinkify: 'Enlazar URLs',
+        urlLinkifySubtitle: 'Hace que las URLs en mensajes sean pulsables',
         hideInactiveSessions: 'Ocultar sesiones inactivas',
         hideInactiveSessionsSubtitle: 'Muestra solo los chats activos en tu lista',
         enhancedSessionWizard: 'Asistente de sesión mejorado',
