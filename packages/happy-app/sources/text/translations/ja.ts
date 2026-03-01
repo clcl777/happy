@@ -235,6 +235,8 @@ export const ja: TranslationStructure = {
         commandPaletteDisabled: 'クイックコマンドアクセスは無効',
         markdownCopyV2: 'Markdownコピー v2',
         markdownCopyV2Subtitle: '長押しでコピーモーダルを開く',
+        urlLinkify: 'URLリンク化',
+        urlLinkifySubtitle: 'メッセージ内のURLをタップ可能にする',
         hideInactiveSessions: '非アクティブセッションを非表示',
         hideInactiveSessionsSubtitle: 'アクティブなチャットのみをリストに表示',
         enhancedSessionWizard: '拡張セッションウィザード',
