@@ -228,14 +228,11 @@ function splitByUrls(text: string): Array<{ text: string; url: string | null }> 
     let lastIndex = 0;
 
     for (const link of links) {
-        const start = link.start ?? 0;
-        const end = link.end ?? link.value.length;
-
-        if (start > lastIndex) {
-            parts.push({ text: text.slice(lastIndex, start), url: null });
+        if (link.start > lastIndex) {
+            parts.push({ text: text.slice(lastIndex, link.start), url: null });
         }
         parts.push({ text: link.value, url: link.href });
-        lastIndex = end;
+        lastIndex = link.end;
     }
 
     if (lastIndex < text.length) {
